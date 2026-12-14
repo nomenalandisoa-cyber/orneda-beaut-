@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orneda Beauty — Cosmétiques &amp; Soins en Algérie</title>
+  <!-- Chargement de Tailwind CSS pour un design responsive et soigné -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf7f4;
+      color: #2c2523;
+    }
+    html[dir="rtl"] .rtl-flip {
+      transform: scaleX(-1);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#d8a48f] selection:text-white">
+
+  <!-- Notification Toast (remplace alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#2c2523] text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium transition-all duration-300"></div>
+
+  <!-- Barre supérieure d'information avec contact rapide -->
+  <div class="bg-[#2c2523] text-[#f5ebe4] text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
+      <span data-i18n="topbar_notice">Livraison dans les 58 wilayas • Paiement à la livraison (COD)</span>
+      <div class="flex items-center gap-3 text-[11px] text-[#e6d5ca]">
+        <a href="tel:+213780280139" class="hover:text-white transition">+213 780 280 139</a>
+        <span>•</span>
+        <a href="tel:+213657368275" class="hover:text-white transition">+213 657 368 275</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête principal -->
+  <header class="sticky top-0 z-40 bg-[#faf7f4]/95 backdrop-blur-md border-b border-[#e6ddd5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Logo -->
+      <a href="#boutique" onclick="switchMainView('store')" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#c98a73] to-[#9c604b] text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          O
+        </div>
+        <div>
+          <span class="font-bold tracking-widest text-base sm:text-lg uppercase block leading-none text-[#2c2523]">ORNEDA</span>
+          <span class="text-[10px] tracking-[0.28em] uppercase text-[#9c604b] font-semibold block mt-0.5">BEAUTY</span>
+        </div>
+      </a>
+
+      <!-- Navigation centrale -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#5c514d]">
+        <a href="#catalogue" onclick="switchMainView('store')" data-i18n="nav_catalog" class="hover:text-[#9c604b] transition">Catalogue</a>
+        <a href="#livraison" onclick="switchMainView('store')" data-i18n="nav_shipping" class="hover:text-[#9c604b] transition">Livraison</a>
+        <a href="#contact" onclick="switchMainView('store')" data-i18n="nav_contact" class="hover:text-[#9c604b] transition">Contact</a>
+      </nav>
+
+      <!-- Actions : Langues, Lien client, Admin, Panier -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Sélecteur de langue FR / EN / AR -->
+        <div class="flex items-center bg-[#efe7df] p-1 rounded-xl border border-[#e2d6ca]">
+          <button type="button" onclick="setLanguage('fr')" data-lang-btn="fr" class="lang-btn px-2 py-1 rounded-lg text-xs font-semibold transition">FR</button>
+          <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-lg text-xs font-semibold transition">EN</button>
+          <button type="button" onclick="setLanguage('ar')" data-lang-btn="ar" class="lang-btn px-2 py-1 rounded-lg text-xs font-semibold transition">عربي</button>
+        </div>
+
+        <!-- Bouton Lien Client -->
+        <button type="button" onclick="openClientShareModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#d9cbbd] bg-white hover:bg-[#f3ece5] text-xs font-semibold text-[#2c2523] transition">
+          <span data-i18n="btn_client_link">Lien client</span>
+        </button>
+
+        <!-- Bouton Admin -->
+        <button type="button" id="admin-nav-btn" onclick="handleAdminNavClick()" class="px-3 py-2 rounded-xl border border-[#d9cbbd] bg-white hover:bg-[#f3ece5] text-xs font-semibold text-[#2c2523] transition">
+          <span data-i18n="nav_admin">Admin</span>
+        </button>
+
+        <!-- Bouton Panier -->
+        <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#2c2523] hover:bg-[#443936] text-white text-xs sm:text-sm font-medium transition shadow-sm">
+          <span data-i18n="nav_cart">Panier</span>
+          <span id="cart-count" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-[#c98a73] text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VUE BOUTIQUE CLIENT -->
+  <div id="store-view" class="flex-1">
+    <!-- Section Hero -->
+    <section id="boutique" class="relative overflow-hidden bg-gradient-to-b from-[#f3eae2] to-[#faf7f4] border-b border-[#e6ddd5]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div class="max-w-2xl">
+          <span data-i18n="hero_badge" class="inline-block px-3.5 py-1.5 rounded-full bg-white/80 border border-[#e2d4c7] text-[#9c604b] text-xs font-semibold tracking-wide mb-4">
+            Sélection Beauté &amp; Soins • Algérie
+          </span>
+          <h1 data-i18n="hero_title" class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#2c2523] tracking-tight leading-tight">
+            Vos essentiels beauté, livrés chez vous partout en Algérie.
+          </h1>
+          <p data-i18n="hero_subtitle" class="mt-4 text-base sm:text-lg text-[#665b56] leading-relaxed">
+            Découvrez notre sélection de soins capillaires, gels douche et essentiels quotidiens contrôlés avec soin, avec frais de livraison clairs et paiement à la réception.
+          </p>
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#catalogue" data-i18n="hero_cta_shop" class="px-6 py-3.5 rounded-2xl bg-[#b97a63] hover:bg-[#a36650] text-white font-semibold text-sm transition shadow-sm">
+              Découvrir le catalogue
+            </a>
+            <a href="#contact" data-i18n="hero_cta_contact" class="px-5 py-3.5 rounded-2xl bg-white hover:bg-[#f3ece5] border border-[#dfd3c7] text-[#2c2523] font-semibold text-sm transition">
+              Nous contacter
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Catalogue -->
+    <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <!-- En-tête catalogue + Recherche + Filtres -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 data-i18n="catalog_title" class="text-2xl sm:text-3xl font-semibold text-[#2c2523]">Notre Catalogue</h2>
+          <p data-i18n="catalog_subtitle" class="text-sm text-[#786d68] mt-1">Ajoutez vos articles disponibles au panier ou réservez les prochains arrivages.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <!-- Barre de recherche -->
+          <input
+            type="text"
+            id="search-input"
+            oninput="renderCatalog()"
+            data-i18n-placeholder="search_placeholder"
+            placeholder="Rechercher un produit, une marque..."
+            class="w-full sm:w-64 px-4 py-2.5 rounded-xl bg-white border border-[#dfd3c7] text-sm focus:outline-none focus:border-[#b97a63]"
+          />
+
+          <!-- Filtres par catégorie -->
+          <div id="category-filters" class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setCategoryFilter('all')" data-cat="all" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition" data-i18n="filter_all">Tout</button>
+            <button type="button" onclick="setCategoryFilter('cheveux')" data-cat="cheveux" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition" data-i18n="filter_hair">Cheveux</button>
+            <button type="button" onclick="setCategoryFilter('corps')" data-cat="corps" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition" data-i18n="filter_body">Corps &amp; Bain</button>
+            <button type="button" onclick="setCategoryFilter('soins')" data-cat="soins" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition" data-i18n="filter_care">Soins</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grille des produits -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Section Engagements & Livraison -->
+    <section id="livraison" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-6 border border-[#e6ddd5] text-center">
+          <h3 data-i18n="trust_cod_title" class="font-semibold text-sm text-[#2c2523]">Paiement à la livraison</h3>
+          <p data-i18n="trust_cod_desc" class="text-xs text-[#786d68] mt-1">Réglez votre commande en espèces uniquement à la réception du colis.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-[#e6ddd5] text-center">
+          <h3 data-i18n="trust_qual_title" class="font-semibold text-sm text-[#2c2523]">Produits sélectionnés &amp; vérifiés</h3>
+          <p data-i18n="trust_qual_desc" class="text-xs text-[#786d68] mt-1">Chaque article est contrôlé avant expédition depuis Alger.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-[#e6ddd5] text-center">
+          <h3 data-i18n="trust_ship_title" class="font-semibold text-sm text-[#2c2523]">Frais de livraison transparents</h3>
+          <p data-i18n="trust_ship_desc" class="text-xs text-[#786d68] mt-1">Tarifs affichés selon la wilaya et le mode (domicile ou Stop Desk).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Contact & Coordonnées bien visibles pour les clients -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#e6ddd5] shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 border-b border-[#e6ddd5] pb-5">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] font-semibold text-[#9c604b]">Service Client • Orneda Beauty</span>
+            <h2 data-i18n="contact_title" class="text-2xl font-semibold text-[#2c2523] mt-1">Nous contacter directement</h2>
+            <p data-i18n="contact_sub" class="text-sm text-[#786d68] mt-1">Une question sur un produit, une disponibilité ou votre livraison ? Écrivez-nous ou appelez-nous.</p>
+          </div>
+          <a id="contact-main-wa" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#2e6f40] hover:bg-[#245832] text-white text-sm font-semibold text-center transition shrink-0">
+            Discuter sur WhatsApp
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+          <div class="bg-[#faf7f4] rounded-2xl p-4 border border-[#e6ddd5]">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#9c604b]">Téléphone &amp; WhatsApp</p>
+            <div class="mt-2 space-y-1 font-semibold text-[#2c2523]">
+              <p><a href="tel:+213780280139" class="hover:text-[#b97a63] transition">+213 780 280 139</a></p>
+              <p><a href="tel:+213657368275" class="hover:text-[#b97a63] transition">+213 657 368 275</a></p>
+            </div>
+          </div>
+
+          <div class="bg-[#faf7f4] rounded-2xl p-4 border border-[#e6ddd5]">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#9c604b]">E-mail</p>
+            <p class="mt-2 font-semibold text-[#2c2523] break-all">
+              <a href="mailto:nomenalandisoa@gmail.com" class="hover:text-[#b97a63] transition">nomenalandisoa@gmail.com</a>
+            </p>
+          </div>
+
+          <div class="bg-[#faf7f4] rounded-2xl p-4 border border-[#e6ddd5]">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#9c604b]">Localisation</p>
+            <p class="mt-2 font-semibold text-[#2c2523]">Les Eucalyptus, Alger, Algérie</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VUE ESPACE ADMINISTRATEUR -->
+  <div id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-5 border-b border-[#e6ddd5]">
+      <div>
+        <span class="text-xs uppercase tracking-[0.2em] text-[#9c604b] font-semibold">Espace Gestion • Orneda Beauty</span>
+        <h1 class="text-2xl sm:text-3xl font-semibold text-[#2c2523] mt-1">Tableau de bord Administrateur</h1>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-white border border-[#dfd3c7] hover:bg-[#f3ece5] text-xs font-semibold text-[#2c2523] transition">
+          Verrouiller Admin
+        </button>
+        <button type="button" onclick="switchMainView('store')" class="px-4 py-2.5 rounded-xl bg-[#2c2523] hover:bg-[#443936] text-white text-xs font-semibold transition">
+          Retour à la boutique
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Colonne gauche : Ajouter un produit -->
+      <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-[#e6ddd5] shadow-sm h-fit">
+        <h2 class="text-lg font-semibold text-[#2c2523] mb-4">Ajouter un nouveau produit</h2>
+        <form id="admin-add-product-form" onsubmit="handleAdminAddProduct(event)" class="space-y-4 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-[#5c514d] mb-1">Nom du produit *</label>
+            <input type="text" id="new-prod-name" required placeholder="Ex: Gel Douche Dermomed 1000ml" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#5c514d] mb-1">Prix (DA) *</label>
+              <input type="number" id="new-prod-price" required min="100" step="50" placeholder="950" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#5c514d] mb-1">Catégorie</label>
+              <select id="new-prod-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]">
+                <option value="cheveux">Cheveux</option>
+                <option value="corps">Corps &amp; Bain</option>
+                <option value="soins">Soins</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#5c514d] mb-1">Statut de disponibilité</label>
+            <select id="new-prod-status" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]">
+              <option value="in_stock">En stock</option>
+              <option value="coming_soon">Bientôt disponible (Précommande)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#5c514d] mb-1">Description courte</label>
+            <textarea id="new-prod-desc" rows="2" placeholder="Contenance, parfum, bienfaits..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#5c514d] mb-1">Image (chemin local, URL ou fichier)</label>
+            <input type="text" id="new-prod-image-url" placeholder="images/mon-produit.jpg ou https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63] mb-2" />
+            <input type="file" id="new-prod-image-file" accept="image/*" onchange="previewAdminImage(event)" class="w-full text-xs text-[#665b56]" />
+            <img id="admin-image-preview" src="" alt="Aperçu" class="hidden mt-2 w-24 h-24 object-cover rounded-xl border border-[#e6ddd5]" />
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#b97a63] hover:bg-[#a36650] text-white font-semibold transition">
+            Ajouter au catalogue
+          </button>
+        </form>
+      </div>
+
+      <!-- Colonne droite : Produits + Commandes + Précommandes -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Liste des produits -->
+        <div class="bg-white rounded-3xl p-6 border border-[#e6ddd5] shadow-sm">
+          <h2 class="text-lg font-semibold text-[#2c2523] mb-4">Produits actifs, descriptions &amp; suppression</h2>
+          <div id="admin-products-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Commandes reçues -->
+        <div class="bg-white rounded-3xl p-6 border border-[#e6ddd5] shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-semibold text-[#2c2523]">Commandes clients (COD)</h2>
+            <span class="text-xs text-[#786d68]">Marquez « Livrée » ou supprimez les commandes terminées</span>
+          </div>
+          <div id="admin-orders-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Précommandes / Alertes stock -->
+        <div class="bg-white rounded-3xl p-6 border border-[#e6ddd5] shadow-sm">
+          <h2 class="text-lg font-semibold text-[#2c2523] mb-4">Demandes de précommande</h2>
+          <div id="admin-preorders-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <footer class="bg-white border-t border-[#e6ddd5] py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#786d68]">
+      <div>
+        <span class="font-bold tracking-widest uppercase text-[#2c2523]">ORNEDA BEAUTY</span>
+        <span class="mx-2">•</span>
+        <span data-i18n="footer_rights">Algérie — Tous droits réservés</span>
+        <p id="footer-contact-info" class="text-xs text-[#786d68] mt-1"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#e7f3ea] text-[#2e6f40] hover:bg-[#d5ebd9] font-semibold text-xs transition">
+          WhatsApp
+        </a>
+        <button type="button" onclick="shareOnWhatsApp(window.location.href, 'Orneda Beauty')" class="px-3.5 py-1.5 rounded-xl bg-[#efe7df] hover:bg-[#e4d8cc] text-[#2c2523] font-semibold text-xs transition">
+          Envoyer lien WhatsApp
+        </button>
+        <button type="button" onclick="shareLink(window.location.href, 'Orneda Beauty')" class="px-3.5 py-1.5 rounded-xl bg-[#2c2523] hover:bg-[#443936] text-white font-semibold text-xs transition" data-i18n="btn_share">
+          Copier le lien
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tiroir Panier & Commande COD -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/40 backdrop-blur-xs"></div>
+    <div class="absolute inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-[#e6ddd5] flex items-center justify-between">
+        <div>
+          <h3 data-i18n="cart_title" class="text-lg font-semibold text-[#2c2523]">Votre Panier</h3>
+          <p data-i18n="cart_subtitle" class="text-xs text-[#786d68]">Paiement à la livraison (COD)</p>
+        </div>
+        <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-[#faf7f4] hover:bg-[#efe7df] text-[#2c2523] font-bold">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Articles dans le panier -->
+        <div id="cart-items-container" class="space-y-3"></div>
+
+        <!-- Formulaire de livraison -->
+        <form id="checkout-form" onsubmit="submitOrder(event)" class="pt-4 border-t border-[#e6ddd5] space-y-3 text-sm">
+          <h4 data-i18n="checkout_heading" class="font-semibold text-[#2c2523]">Informations de livraison</h4>
+
+          <div>
+            <label data-i18n="label_fullname" class="block text-xs font-semibold text-[#5c514d] mb-1">Nom &amp; Prénom *</label>
+            <input type="text" id="cust-name" required placeholder="Ex: Yasmine Benali" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]" />
+          </div>
+
+          <div>
+            <label data-i18n="label_phone" class="block text-xs font-semibold text-[#5c514d] mb-1">Téléphone (Algérie) *</label>
+            <input type="tel" id="cust-phone" required placeholder="05 / 06 / 07 ..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label data-i18n="label_wilaya" class="block text-xs font-semibold text-[#5c514d] mb-1">Wilaya *</label>
+              <select id="cust-wilaya" onchange="updateCartTotals()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]">
+                <option value="16 - Alger" data-home="400" data-desk="250">16 - Alger</option>
+                <option value="09 - Blida" data-home="500" data-desk="350">09 - Blida</option>
+                <option value="35 - Boumerdès" data-home="500" data-desk="350">35 - Boumerdès</option>
+                <option value="42 - Tipaza" data-home="500" data-desk="350">42 - Tipaza</option>
+                <option value="31 - Oran" data-home="650" data-desk="450">31 - Oran</option>
+                <option value="25 - Constantine" data-home="650" data-desk="450">25 - Constantine</option>
+                <option value="19 - Sétif" data-home="650" data-desk="450">19 - Sétif</option>
+                <option value="23 - Annaba" data-home="700" data-desk="450">23 - Annaba</option>
+                <option value="06 - Béjaïa" data-home="650" data-desk="450">06 - Béjaïa</option>
+                <option value="15 - Tizi Ouzou" data-home="600" data-desk="400">15 - Tizi Ouzou</option>
+                <option value="Autre Wilaya (58 Wilayas)" data-home="800" data-desk="500">Autre Wilaya (58 Wilayas)</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="label_delivery_mode" class="block text-xs font-semibold text-[#5c514d] mb-1">Mode de réception</label>
+              <select id="cust-delivery-mode" onchange="updateCartTotals()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]">
+                <option value="home" data-i18n="mode_home">À domicile</option>
+                <option value="desk" data-i18n="mode_desk">Bureau / Stop Desk</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label data-i18n="label_address" class="block text-xs font-semibold text-[#5c514d] mb-1">Commune / Adresse exacte *</label>
+            <input type="text" id="cust-address" required placeholder="Ex: Hydra, Alger / Bureau Yalidine..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]" />
+          </div>
+
+          <!-- Récapitulatif sous-total, livraison, total -->
+          <div class="bg-[#faf7f4] rounded-2xl p-4 border border-[#e6ddd5] space-y-1.5 text-xs sm:text-sm">
+            <div class="flex justify-between text-[#665b56]">
+              <span data-i18n="summary_subtotal">Sous-total produits</span>
+              <span id="cart-subtotal">0 DA</span>
+            </div>
+            <div class="flex justify-between text-[#665b56]">
+              <span data-i18n="summary_shipping">Frais de livraison</span>
+              <span id="cart-shipping">400 DA</span>
+            </div>
+            <div class="flex justify-between font-bold text-[#2c2523] pt-2 border-t border-[#e6ddd5] text-base">
+              <span data-i18n="summary_total">Total à payer</span>
+              <span id="cart-total">400 DA</span>
+            </div>
+          </div>
+
+          <button type="submit" data-i18n="btn_confirm_order" class="w-full py-3.5 rounded-2xl bg-[#b97a63] hover:bg-[#a36650] text-white font-semibold transition shadow-sm">
+            Confirmer la commande (COD)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Précommande -->
+  <div id="preorder-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closePreorderModal()" class="absolute inset-0 bg-black/45 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 border border-[#e6ddd5] shadow-2xl">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#9c604b]" data-i18n="preorder_badge">Bientôt disponible</span>
+          <h3 id="preorder-product-title" class="text-lg font-semibold text-[#2c2523] mt-0.5">Réserver ce produit</h3>
+        </div>
+        <button type="button" onclick="closePreorderModal()" class="w-8 h-8 rounded-xl bg-[#faf7f4] text-[#2c2523] font-bold">✕</button>
+      </div>
+      <form onsubmit="submitPreorder(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="preorder-product-id" />
+        <div>
+          <label class="block text-xs font-semibold text-[#5c514d] mb-1" data-i18n="label_fullname">Nom &amp; Prénom *</label>
+          <input type="text" id="pre-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#5c514d] mb-1" data-i18n="label_phone">Téléphone / WhatsApp *</label>
+          <input type="tel" id="pre-phone" required placeholder="05 / 06 / 07 ..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#5c514d] mb-1" data-i18n="label_wilaya">Wilaya</label>
+          <input type="text" id="pre-wilaya" placeholder="Ex: Alger" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7]" />
+        </div>
+        <button type="submit" data-i18n="btn_send_preorder" class="w-full py-3 rounded-xl bg-[#2c2523] hover:bg-[#443936] text-white font-semibold transition">
+          M'alerter dès l'arrivée
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Mot de passe Admin -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeAdminLoginModal()" class="absolute inset-0 bg-black/45 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 border border-[#e6ddd5] shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-semibold text-[#2c2523]">Accès Administrateur</h3>
+        <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-xl bg-[#faf7f4] text-[#2c2523] font-bold">✕</button>
+      </div>
+      <p class="text-xs text-[#786d68] mb-4">Entrez votre mot de passe pour gérer les produits, les descriptions et les commandes.</p>
+      <form onsubmit="submitAdminLogin(event)" class="space-y-3 text-sm">
+        <input type="password" id="admin-password-input" required placeholder="Mot de passe Admin" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] focus:outline-none focus:border-[#b97a63]" />
+        <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium">Mot de passe incorrect.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#2c2523] hover:bg-[#443936] text-white font-semibold transition">
+          Ouvrir l'espace Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Modification Description / Prix Produit -->
+  <div id="edit-product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeEditProductModal()" class="absolute inset-0 bg-black/45 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 border border-[#e6ddd5] shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-semibold text-[#2c2523]">Modifier le produit</h3>
+        <button type="button" onclick="closeEditProductModal()" class="w-8 h-8 rounded-xl bg-[#faf7f4] text-[#2c2523] font-bold">✕</button>
+      </div>
+      <form onsubmit="saveProductEdit(event)" class="space-y-3 text-sm">
+        <input type="hidden" id="edit-prod-id" />
+        <div>
+          <label class="block text-xs font-semibold text-[#5c514d] mb-1">Nom du produit</label>
+          <input type="text" id="edit-prod-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#5c514d] mb-1">Prix (DA)</label>
+          <input type="number" id="edit-prod-price" required min="50" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#5c514d] mb-1">Description</label>
+          <textarea id="edit-prod-desc" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-[#faf7f4] border border-[#dfd3c7]"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#b97a63] hover:bg-[#a36650] text-white font-semibold transition">
+          Enregistrer les modifications
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Partage Lien Client -->
+  <div id="client-share-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeClientShareModal()" class="absolute inset-0 bg-black/45 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 border border-[#e6ddd5] shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-semibold text-[#2c2523]">Envoyer le lien à un client</h3>
+        <button type="button" onclick="closeClientShareModal()" class="w-8 h-8 rounded-xl bg-[#faf7f4] text-[#2c2523] font-bold">✕</button>
+      </div>
+      <p class="text-xs text-[#786d68] mb-3">Copiez ce message prêt à envoyer sur WhatsApp, Instagram ou Messenger :</p>
+      <textarea id="client-share-message" rows="4" readonly class="w-full p-3 rounded-xl bg-[#faf7f4] border border-[#dfd3c7] text-xs text-[#2c2523] mb-3"></textarea>
+      <div class="flex gap-2">
+        <button type="button" onclick="copyClientShareMessage()" class="flex-1 py-2.5 rounded-xl bg-[#2c2523] text-white text-xs font-semibold">Copier le message</button>
+        <a id="client-share-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-[#2e6f40] text-white text-xs font-semibold text-center">Envoyer sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. CONFIGURATION DE LA BOUTIQUE & COORDONNÉES
+    // =========================================================
+    const STORE_CONTACT = {
+      whatsappNumber: "213780280139",
+      displayPhone: "+213 780 280 139 / +213 657 368 275",
+      email: "nomenalandisoa@gmail.com",
+      city: "Les Eucalyptus, Alger, Algérie"
+    };
+
+    const ADMIN_ACCESS_KEY = "Orneda31/01/07";
+
+    // =========================================================
+    // 2. CATALOGUE PRODUITS (AVEC TES PHOTOS & DESCRIPTIONS)
+    // =========================================================
+    let PRODUCTS = [
+      {
+        id: 1,
+        name: "Gel Douche Dermomed — Aloé Vera & Grenade (1000 ml)",
+        category: "corps",
+        price: 950,
+        status: "in_stock",
+        desc: "Gel de bain hydratant sans parabène, parfum frais d'aloé vera et grenade. Format familial 1000 ml avec pompe.",
+        image: "images/dermomed-aloe-grenade.jpg"
+      },
+      {
+        id: 2,
+        name: "Shampooing Familial Niall Cosmétique — Huile de Ricin (1000 ml)",
+        category: "cheveux",
+        price: 850,
+        status: "in_stock",
+        desc: "Shampooing fortifiant à l'huile de ricin pour tous types de cheveux. Nourrit, apporte brillance et souplesse.",
+        image: "images/niall-ricin.jpg"
+      },
+      {
+        id: 3,
+        name: "Shampooing Familial Cadence 3 en 1 — Kératine & Grenade",
+        category: "cheveux",
+        price: 800,
+        status: "in_stock",
+        desc: "Formule 3 en 1 enrichie à la kératine et parfum de grenade, sans parabène. Hydrate et adoucit les cheveux secs ou ternes.",
+        image: "images/cadence-3en1.jpg"
+      },
+      {
+        id: 4,
+        name: "Baume Capillaire Réparateur Hawai",
+        category: "cheveux",
+        price: 750,
+        status: "coming_soon",
+        desc: "Soin démêlant et nourrissant pour cheveux secs et abîmés. Bientôt disponible en stock.",
+        image: ""
+      }
+    ];
+
+    let ADMIN_ORDERS = [
+      {
+        ref: "ORD-1024",
+        client: "Amel Khelifi",
+        phone: "0550 12 34 56",
+        wilaya: "16 - Alger",
+        address: "Bab Ezzouar (Domicile)",
+        items: "1x Gel Douche Dermomed, 1x Shampooing Niall Ricin",
+        shipping: 400,
+        total: 2200,
+        status: "Nouvelle"
+      }
+    ];
+
+    let ADMIN_PREORDERS = [
+      {
+        productName: "Baume Capillaire Réparateur Hawai",
+        client: "Sara Mansouri",
+        phone: "0661 98 76 54",
+        wilaya: "31 - Oran"
+      }
+    ];
+
+    // =========================================================
+    // 3. TRADUCTIONS MULTILINGUES (FR / EN / AR)
+    // =========================================================
+    const TRANSLATIONS = {
+      fr: {
+        topbar_notice: "Livraison dans les 58 wilayas • Paiement à la livraison (COD)",
+        nav_catalog: "Catalogue",
+        nav_shipping: "Livraison",
+        nav_contact: "Contact",
+        nav_admin: "Admin",
+        nav_cart: "Panier",
+        btn_client_link: "Lien client",
+        hero_badge: "Sélection Beauté & Soins • Algérie",
+        hero_title: "Vos essentiels beauté, livrés chez vous partout en Algérie.",
+        hero_subtitle: "Découvrez notre sélection de soins capillaires, gels douche et essentiels quotidiens contrôlés avec soin, avec frais de livraison clairs et paiement à la réception.",
+        hero_cta_shop: "Découvrir le catalogue",
+        hero_cta_contact: "Nous contacter",
+        catalog_title: "Notre Catalogue",
+        catalog_subtitle: "Ajoutez vos articles disponibles au panier ou réservez les prochains arrivages.",
+        search_placeholder: "Rechercher un produit, une marque...",
+        filter_all: "Tout",
+        filter_hair: "Cheveux",
+        filter_body: "Corps & Bain",
+        filter_care: "Soins",
+        badge_in_stock: "En stock",
+        badge_coming_soon: "Bientôt disponible",
+        btn_add_cart: "Ajouter au panier",
+        btn_preorder: "Précommander",
+        trust_cod_title: "Paiement à la livraison",
+        trust_cod_desc: "Réglez votre commande en espèces uniquement à la réception du colis.",
+        trust_qual_title: "Produits sélectionnés & vérifiés",
+        trust_qual_desc: "Chaque article est contrôlé avant expédition depuis Alger.",
+        trust_ship_title: "Frais de livraison transparents",
+        trust_ship_desc: "Tarifs affichés selon la wilaya et le mode (domicile ou Stop Desk).",
+        contact_title: "Nous contacter directement",
+        contact_sub: "Une question sur un produit, une disponibilité ou votre livraison ? Écrivez-nous ou appelez-nous.",
+        cart_title: "Votre Panier",
+        cart_subtitle: "Paiement à la livraison (COD)",
+        cart_empty: "Votre panier est vide pour le moment.",
+        checkout_heading: "Informations de livraison",
+        label_fullname: "Nom & Prénom *",
+        label_phone: "Téléphone (Algérie) *",
+        label_wilaya: "Wilaya *",
+        label_delivery_mode: "Mode de réception",
+        mode_home: "À domicile",
+        mode_desk: "Bureau / Stop Desk",
+        label_address: "Commune / Adresse exacte *",
+        summary_subtotal: "Sous-total produits",
+        summary_shipping: "Frais de livraison",
+        summary_total: "Total à payer",
+        btn_confirm_order: "Confirmer la commande (COD)",
+        preorder_badge: "Bientôt disponible",
+        btn_send_preorder: "M'alerter dès l'arrivée",
+        footer_rights: "Algérie — Tous droits réservés",
+        btn_share: "Copier le lien"
+      },
+      en: {
+        topbar_notice: "Delivery across 58 Wilayas • Cash on Delivery (COD)",
+        nav_catalog: "Catalog",
+        nav_shipping: "Shipping",
+        nav_contact: "Contact",
+        nav_admin: "Admin",
+        nav_cart: "Cart",
+        btn_client_link: "Client Link",
+        hero_badge: "Beauty & Care Selection • Algeria",
+        hero_title: "Your daily beauty essentials, delivered anywhere in Algeria.",
+        hero_subtitle: "Explore our curated selection of haircare, shower gels, and daily essentials with transparent delivery fees and Cash on Delivery.",
+        hero_cta_shop: "Explore Catalog",
+        hero_cta_contact: "Contact Us",
+        catalog_title: "Our Catalog",
+        catalog_subtitle: "Add in-stock items to your cart or reserve upcoming arrivals.",
+        search_placeholder: "Search a product or brand...",
+        filter_all: "All",
+        filter_hair: "Haircare",
+        filter_body: "Body & Bath",
+        filter_care: "Skincare",
+        badge_in_stock: "In stock",
+        badge_coming_soon: "Coming soon",
+        btn_add_cart: "Add to cart",
+        btn_preorder: "Pre-order",
+        trust_cod_title: "Cash on Delivery",
+        trust_cod_desc: "Pay in cash only when your parcel arrives.",
+        trust_qual_title: "Curated & Checked Products",
+        trust_qual_desc: "Every item is inspected before dispatch from Algiers.",
+        trust_ship_title: "Transparent Delivery Fees",
+        trust_ship_desc: "Clear rates based on Wilaya and mode (Home or Stop Desk).",
+        contact_title: "Contact Us Directly",
+        contact_sub: "Have a question about a product, stock, or delivery? Call or message us.",
+        cart_title: "Your Cart",
+        cart_subtitle: "Cash on Delivery (COD)",
+        cart_empty: "Your cart is currently empty.",
+        checkout_heading: "Delivery Details",
+        label_fullname: "Full Name *",
+        label_phone: "Phone Number *",
+        label_wilaya: "Wilaya *",
+        label_delivery_mode: "Delivery Mode",
+        mode_home: "Home Delivery",
+        mode_desk: "Stop Desk / Office",
+        label_address: "City / Exact Address *",
+        summary_subtotal: "Products Subtotal",
+        summary_shipping: "Delivery Fee",
+        summary_total: "Total to Pay",
+        btn_confirm_order: "Confirm Order (COD)",
+        preorder_badge: "Coming Soon",
+        btn_send_preorder: "Notify me when available",
+        footer_rights: "Algeria — All rights reserved",
+        btn_share: "Copy Link"
+      },
+      ar: {
+        topbar_notice: "توصيل إلى 58 ولاية • الدفع عند الاستلام",
+        nav_catalog: "المنتجات",
+        nav_shipping: "التوصيل",
+        nav_contact: "اتصل بنا",
+        nav_admin: "الإدارة",
+        nav_cart: "السلة",
+        btn_client_link: "رابط الزبائن",
+        hero_badge: "مختارات الجمال والعناية • الجزائر",
+        hero_title: "منتجاتك الجمالية اليومية تصلك أينما كنت في الجزائر.",
+        hero_subtitle: "اكتشفي تشكيلتنا المختارة بعناية من الشامبو وجل الاستحمام ومنتجات العناية مع مصاريف توصيل واضحة والدفع عند الاستلام.",
+        hero_cta_shop: "تصفح المنتجات",
+        hero_cta_contact: "تواصلي معنا",
+        catalog_title: "قائمة المنتجات",
+        catalog_subtitle: "أضيفي المنتجات المتوفرة إلى السلة أو احجزي المنتجات القادمة.",
+        search_placeholder: "ابحثي عن منتج أو علامة...",
+        filter_all: "الكل",
+        filter_hair: "الشعر",
+        filter_body: "الجسم والاستحمام",
+        filter_care: "العناية",
+        badge_in_stock: "متوفر",
+        badge_coming_soon: "قريباً",
+        btn_add_cart: "أضف إلى السلة",
+        btn_preorder: "حجز مسبق",
+        trust_cod_title: "الدفع عند الاستلام",
+        trust_cod_desc: "ادفعي نقداً فقط عند استلام طلبيتك.",
+        trust_qual_title: "منتجات مختارة ومفحوصة",
+        trust_qual_desc: "يتم فحص كل منتج بعناية قبل الإرسال من الجزائر العاصمة.",
+        trust_ship_title: "مصاريف توصيل واضحة",
+        trust_ship_desc: "أسعار واضحة حسب الولاية وطريقة الاستلام.",
+        contact_title: "تواصلي معنا مباشرة",
+        contact_sub: "لديك سؤال حول منتج أو توصيل؟ اتصلي بنا أو راسلينا عبر واتساب.",
+        cart_title: "سلة التسوق",
+        cart_subtitle: "الدفع عند الاستلام",
+        cart_empty: "سلتك فارغة حالياً.",
+        checkout_heading: "معلومات التوصيل",
+        label_fullname: "الاسم واللقب *",
+        label_phone: "رقم الهاتف *",
+        label_wilaya: "الولاية *",
+        label_delivery_mode: "طريقة الاستلام",
+        mode_home: "توصيل للمنزل",
+        mode_desk: "مكتب التوصيل (Stop Desk)",
+        label_address: "البلدية / العنوان الكامل *",
+        summary_subtotal: "مجموع المنتجات",
+        summary_shipping: "مصاريف التوصيل",
+        summary_total: "المبلغ الإجمالي",
+        btn_confirm_order: "تأكيد الطلبية",
+        preorder_badge: "قريباً",
+        btn_send_preorder: "أعلمني عند التوفر",
+        footer_rights: "الجزائر — جميع الحقوق محفوظة",
+        btn_share: "نسخ الرابط"
+      }
+    };
+
+    // =========================================================
+    // 4. ÉTAT DE L'APPLICATION
+    // =========================================================
+    let currentLang = "fr";
+    let currentCategory = "all";
+    let cart = [];
+    let isAdminAuthenticated = false;
+    let uploadedImageDataUrl = "";
+
+    // =========================================================
+    // 5. UTILITAIRES (TOAST, CONTACT, COPIE, PARTAGE)
+    // =========================================================
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3200);
+    }
+
+    function applyStoreContact() {
+      const infoEl = document.getElementById("footer-contact-info");
+      const waLink = document.getElementById("footer-whatsapp-link");
+      const mainWaLink = document.getElementById("contact-main-wa");
+      const waHref = `https://wa.me/${STORE_CONTACT.whatsappNumber}?text=${encodeURIComponent("Bonjour Orneda Beauty, je souhaite avoir des informations sur vos produits.")}`;
+
+      if (infoEl) {
+        infoEl.textContent = `${STORE_CONTACT.city} • Tél : ${STORE_CONTACT.displayPhone} • Email : ${STORE_CONTACT.email}`;
+      }
+      if (waLink) waLink.href = waHref;
+      if (mainWaLink) mainWaLink.href = waHref;
+    }
+
+    function fallbackCopyText(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("Lien copié dans le presse-papiers !");
+      } catch (err) {
+        showToast("Impossible de copier automatiquement.");
+      }
+      document.body.removeChild(temp);
+    }
+
+    function shareLink(url, title) {
+      const cleanUrl = url.split("#")[0];
+      if (navigator.share) {
+        navigator.share({ title, url: cleanUrl }).catch(() => fallbackCopyText(cleanUrl));
+      } else {
+        fallbackCopyText(cleanUrl);
+      }
+    }
+
+    function shareOnWhatsApp(url, title) {
+      const cleanUrl = url.split("#")[0];
+      const msg = `Découvrez ${title} — Vos essentiels beauté livrés partout en Algérie : ${cleanUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function openClientShareModal() {
+      const cleanUrl = window.location.href.split("#")[0];
+      const msg = `Bienvenue chez Orneda Beauty ! Découvrez nos produits beauté & soins livrés dans les 58 wilayas (paiement à la livraison) : ${cleanUrl}`;
+      const textarea = document.getElementById("client-share-message");
+      const waBtn = document.getElementById("client-share-wa-btn");
+      if (textarea) textarea.value = msg;
+      if (waBtn) waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      document.getElementById("client-share-modal").classList.remove("hidden");
+    }
+
+    function closeClientShareModal() {
+      document.getElementById("client-share-modal").classList.add("hidden");
+    }
+
+    function copyClientShareMessage() {
+      const textarea = document.getElementById("client-share-message");
+      if (textarea) fallbackCopyText(textarea.value);
+    }
+
+    // =========================================================
+    // 6. CHANGEMENT DE LANGUE (FR / EN / AR)
+    // =========================================================
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      const dict = TRANSLATIONS[lang];
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.setAttribute("placeholder", dict[key]);
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const isActive = btn.getAttribute("data-lang-btn") === lang;
+        btn.className = isActive
+          ? "lang-btn px-2 py-1 rounded-lg text-xs font-semibold transition bg-[#2c2523] text-white"
+          : "lang-btn px-2 py-1 rounded-lg text-xs font-semibold transition text-[#5c514d] hover:text-[#2c2523]";
+      });
+
+      renderCatalog();
+      renderCart();
+    }
+
+    // =========================================================
+    // 7. AFFICHAGE DU CATALOGUE & FILTRES
+    // =========================================================
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-cat") === cat;
+        btn.className = active
+          ? "cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-[#2c2523] text-white"
+          : "cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-white border border-[#dfd3c7] text-[#5c514d] hover:bg-[#f3ece5]";
+      });
+      renderCatalog();
+    }
+
+    function getProductFallbackSvg(name) {
+      const letter = (name || "O").charAt(0).toUpperCase();
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#f4ebe3] to-[#e7d8cb] text-[#9c604b] p-4 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center text-2xl font-bold shadow-xs mb-2">${letter}</div>
+          <span class="text-[11px] font-medium uppercase tracking-widest text-[#786d68]">Orneda Beauty</span>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("product-grid");
+      if (!grid) return;
+
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+      const query = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || (p.desc || "").toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-[#786d68]">Aucun produit ne correspond à votre recherche.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((product) => {
+        const inStock = product.status === "in_stock";
+        const badgeClass = inStock
+          ? "bg-[#e7f3ea] text-[#2e6f40]"
+          : "bg-[#fdf1e2] text-[#9a5b13]";
+        const badgeText = inStock ? dict.badge_in_stock : dict.badge_coming_soon;
+
+        const imageHtml = product.image
+          ? `<img src="${product.image}" alt="${product.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover" />
+             <div style="display:none;" class="w-full h-full flex-col items-center justify-center bg-gradient-to-br from-[#f4ebe3] to-[#e7d8cb] text-[#9c604b] p-4 text-center">
+               <div class="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center text-2xl font-bold mb-2">${product.name.charAt(0)}</div>
+               <span class="text-[11px] font-medium uppercase tracking-widest text-[#786d68]">Orneda Beauty</span>
+             </div>`
+          : getProductFallbackSvg(product.name);
+
+        const actionBtn = inStock
+          ? `<button type="button" onclick="addToCart(${product.id})" class="w-full py-2.5 px-4 rounded-xl bg-[#b97a63] hover:bg-[#a36650] text-white text-xs sm:text-sm font-semibold transition shadow-xs">
+               ${dict.btn_add_cart}
+             </button>`
+          : `<button type="button" onclick="openPreorderModal(${product.id})" class="w-full py-2.5 px-4 rounded-xl bg-[#2c2523] hover:bg-[#443936] text-white text-xs sm:text-sm font-semibold transition">
+               ${dict.btn_preorder}
+             </button>`;
+
+        return `
+          <article class="bg-white rounded-3xl border border-[#e6ddd5] overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+            <div class="relative h-60 bg-[#f6efe9] overflow-hidden">
+              ${imageHtml}
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold ${badgeClass}">
+                ${badgeText}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-semibold text-base text-[#2c2523] leading-snug">${product.name}</h3>
+                <p class="text-xs text-[#786d68] mt-1.5 line-clamp-2">${product.desc || ""}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#f0e8e0]">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-lg font-bold text-[#9c604b]">${product.price} DA</span>
+                  <button type="button" onclick="shareOnWhatsApp(window.location.href, '${product.name.replace(/'/g, "\\'")}')" class="text-xs font-medium text-[#786d68] hover:text-[#2c2523]">
+                    Partager
+                  </button>
+                </div>
+                ${actionBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================
+    // 8. PANIER & CALCUL DES FRAIS DE LIVRAISON
+    // =========================================================
+    function toggleCart(open) {
+      const drawer = document.getElementById("cart-drawer");
+      if (!drawer) return;
+      if (open) {
+        drawer.classList.remove("hidden");
+        renderCart();
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product || product.status !== "in_stock") return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+      }
+      updateCartBadge();
+      showToast(`Ajouté au panier : ${product.name}`);
+    }
+
+    function changeCartQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      const countEl = document.getElementById("cart-count");
+      if (!countEl) return;
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      countEl.textContent = totalItems;
+    }
+
+    function getShippingCost() {
+      const wilayaSelect = document.getElementById("cust-wilaya");
+      const modeSelect = document.getElementById("cust-delivery-mode");
+      if (!wilayaSelect || !modeSelect) return 400;
+      const selectedOption = wilayaSelect.options[wilayaSelect.selectedIndex];
+      const mode = modeSelect.value;
+      const fee = mode === "desk"
+        ? Number(selectedOption.getAttribute("data-desk") || 300)
+        : Number(selectedOption.getAttribute("data-home") || 500);
+      return fee;
+    }
+
+    function updateCartTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = cart.length > 0 ? getShippingCost() : 0;
+      const total = subtotal + shipping;
+
+      const subEl = document.getElementById("cart-subtotal");
+      const shipEl = document.getElementById("cart-shipping");
+      const totEl = document.getElementById("cart-total");
+      if (subEl) subEl.textContent = `${subtotal} DA`;
+      if (shipEl) shipEl.textContent = `${shipping} DA`;
+      if (totEl) totEl.textContent = `${total} DA`;
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items-container");
+      if (!container) return;
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-[#786d68] text-center py-6 bg-[#faf7f4] rounded-2xl border border-[#e6ddd5]">${dict.cart_empty}</p>`;
+      } else {
+        container.innerHTML = cart.map((item) => `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#faf7f4] border border-[#e6ddd5]">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-semibold text-[#2c2523] truncate">${item.name}</p>
+              <p class="text-xs text-[#9c604b] font-semibold mt-0.5">${item.price} DA</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="changeCartQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-[#dfd3c7] font-bold text-xs">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="changeCartQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-[#dfd3c7] font-bold text-xs">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      updateCartTotals();
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      if (cart.length === 0) {
+        showToast("Ajoutez d'abord un produit au panier.");
+        return;
+      }
+
+      const client = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const wilaya = document.getElementById("cust-wilaya").value;
+      const mode = document.getElementById("cust-delivery-mode").value === "desk" ? "Stop Desk" : "Domicile";
+      const address = document.getElementById("cust-address").value.trim();
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = getShippingCost();
+      const total = subtotal + shipping;
+      const itemsSummary = cart.map((i) => `${i.qty}x ${i.name}`).join(", ");
+      const ref = `ORD-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      ADMIN_ORDERS.unshift({
+        ref,
+        client,
+        phone,
+        wilaya,
+        address: `${address} (${mode})`,
+        items: itemsSummary,
+        shipping,
+        total,
+        status: "Nouvelle"
+      });
+
+      cart = [];
+      updateCartBadge();
+      event.target.reset();
+      toggleCart(false);
+      showToast(`Commande ${ref} confirmée ! Nous vous appellerons sous 24h.`);
+    }
+
+    // =========================================================
+    // 9. PRÉCOMMANDES
+    // =========================================================
+    function openPreorderModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      document.getElementById("preorder-product-id").value = product.id;
+      document.getElementById("preorder-product-title").textContent = product.name;
+      document.getElementById("preorder-modal").classList.remove("hidden");
+    }
+
+    function closePreorderModal() {
+      document.getElementById("preorder-modal").classList.add("hidden");
+    }
+
+    function submitPreorder(event) {
+      event.preventDefault();
+      const prodId = Number(document.getElementById("preorder-product-id").value);
+      const product = PRODUCTS.find((p) => p.id === prodId);
+      const client = document.getElementById("pre-name").value.trim();
+      const phone = document.getElementById("pre-phone").value.trim();
+      const wilaya = document.getElementById("pre-wilaya").value.trim() || "Non précisée";
+
+      ADMIN_PREORDERS.unshift({
+        productName: product ? product.name : "Produit",
+        client,
+        phone,
+        wilaya
+      });
+
+      event.target.reset();
+      closePreorderModal();
+      showToast("Précommande enregistrée ! Nous vous contacterons dès l'arrivée.");
+    }
+
+    // =========================================================
+    // 10. ESPACE ADMIN (AUTHENTIFICATION, PRODUITS, COMMANDES)
+    // =========================================================
+    function handleAdminNavClick() {
+      if (isAdminAuthenticated) {
+        switchMainView("admin");
+      } else {
+        document.getElementById("admin-login-error").classList.add("hidden");
+        document.getElementById("admin-password-input").value = "";
+        document.getElementById("admin-login-modal").classList.remove("hidden");
+      }
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById("admin-login-modal").classList.add("hidden");
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const pwd = document.getElementById("admin-password-input").value;
+      if (pwd === ADMIN_ACCESS_KEY) {
+        isAdminAuthenticated = true;
+        closeAdminLoginModal();
+        switchMainView("admin");
+        showToast("Bienvenue dans votre espace Admin, Orneda !");
+      } else {
+        document.getElementById("admin-login-error").classList.remove("hidden");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      switchMainView("store");
+      showToast("Espace Admin verrouillé.");
+    }
+
+    function switchMainView(view) {
+      const storeView = document.getElementById("store-view");
+      const adminView = document.getElementById("admin-view");
+      if (view === "admin" && isAdminAuthenticated) {
+        storeView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+        renderAdminPanel();
+      } else {
+        adminView.classList.add("hidden");
+        storeView.classList.remove("hidden");
+        renderCatalog();
+      }
+    }
+
+    function previewAdminImage(event) {
+      const file = event.target.files?.[0];
+      const previewEl = document.getElementById("admin-image-preview");
+      if (!file || !previewEl) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedImageDataUrl = e.target.result;
+        previewEl.src = uploadedImageDataUrl;
+        previewEl.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAdminAddProduct(event) {
+      event.preventDefault();
+      const name = document.getElementById("new-prod-name").value.trim();
+      const price = Number(document.getElementById("new-prod-price").value);
+      const category = document.getElementById("new-prod-category").value;
+      const status = document.getElementById("new-prod-status").value;
+      const desc = document.getElementById("new-prod-desc").value.trim();
+      const urlInput = document.getElementById("new-prod-image-url").value.trim();
+
+      const image = uploadedImageDataUrl || urlInput || "";
+      const newId = PRODUCTS.length ? Math.max(...PRODUCTS.map((p) => p.id)) + 1 : 1;
+
+      PRODUCTS.unshift({ id: newId, name, category, price, status, desc, image });
+      uploadedImageDataUrl = "";
+      const previewEl = document.getElementById("admin-image-preview");
+      if (previewEl) previewEl.classList.add("hidden");
+      event.target.reset();
+
+      renderAdminPanel();
+      renderCatalog();
+      showToast(`Produit « ${name} » ajouté !`);
+    }
+
+    function renderAdminPanel() {
+      const prodListEl = document.getElementById("admin-products-list");
+      const ordersListEl = document.getElementById("admin-orders-list");
+      const preordersListEl = document.getElementById("admin-preorders-list");
+
+      if (prodListEl) {
+        prodListEl.innerHTML = PRODUCTS.map((p) => `
+          <div class="p-3.5 rounded-2xl border border-[#e6ddd5] bg-[#faf7f4] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="min-w-0">
+              <p class="font-semibold text-[#2c2523]">${p.name} — <span class="text-[#9c604b]">${p.price} DA</span></p>
+              <p class="text-xs text-[#786d68] mt-0.5 line-clamp-2">${p.desc || "Aucune description."}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <button type="button" onclick="openEditProductModal(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#dfd3c7] hover:bg-[#efe7df] text-xs font-semibold">
+                Modifier description
+              </button>
+              <button type="button" onclick="toggleAdminProductStatus(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#dfd3c7] text-xs font-semibold">
+                ${p.status === "in_stock" ? "Passer Bientôt" : "Passer En stock"}
+              </button>
+              <button type="button" onclick="deleteAdminProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">
+                Supprimer
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (ordersListEl) {
+        ordersListEl.innerHTML = ADMIN_ORDERS.length === 0
+          ? `<p class="text-sm text-[#786d68]">Aucune commande pour le moment.</p>`
+          : ADMIN_ORDERS.map((o, idx) => {
+              const isDelivered = o.status === "Livrée";
+              return `
+                <div class="p-4 rounded-2xl border border-[#e6ddd5] bg-[#faf7f4] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+                  <div class="space-y-0.5">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <p class="font-bold text-[#2c2523]">${o.ref} • ${o.client} (${o.phone})</p>
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isDelivered ? "bg-[#e7f3ea] text-[#2e6f40]" : "bg-[#fdf1e2] text-[#9a5b13]"}">${o.status}</span>
+                    </div>
+                    <p class="text-[#786d68]">${o.wilaya} — ${o.address}</p>
+                    <p class="text-[#2c2523]">${o.items}</p>
+                    <p class="font-semibold text-[#9c604b]">Livraison : ${o.shipping} DA • Total : ${o.total} DA</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                    <button type="button" onclick="toggleOrderDelivered(${idx})" class="px-3 py-1.5 rounded-lg bg-white border border-[#dfd3c7] hover:bg-[#efe7df] text-[#2c2523] text-xs font-semibold transition">
+                      ${isDelivered ? "Remettre Nouvelle" : "Marquer livrée"}
+                    </button>
+                    <button type="button" onclick="deleteAdminOrder(${idx})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold transition">
+                      Supprimer
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("");
+      }
+
+      if (preordersListEl) {
+        preordersListEl.innerHTML = ADMIN_PREORDERS.length === 0
+          ? `<p class="text-sm text-[#786d68]">Aucune précommande enregistrée.</p>`
+          : ADMIN_PREORDERS.map((pr, idx) => `
+              <div class="p-3 rounded-xl border border-[#e6ddd5] bg-[#faf7f4] flex items-center justify-between gap-2 text-xs">
+                <div>
+                  <p class="font-semibold text-[#2c2523]">${pr.productName}</p>
+                  <p class="text-[#786d68]">${pr.client} • ${pr.phone} (${pr.wilaya})</p>
+                </div>
+                <button type="button" onclick="deletePreorder(${idx})" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-semibold">Supprimer</button>
+              </div>
+            `).join("");
+      }
+    }
+
+    function openEditProductModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      document.getElementById("edit-prod-id").value = product.id;
+      document.getElementById("edit-prod-name").value = product.name;
+      document.getElementById("edit-prod-price").value = product.price;
+      document.getElementById("edit-prod-desc").value = product.desc || "";
+      document.getElementById("edit-product-modal").classList.remove("hidden");
+    }
+
+    function closeEditProductModal() {
+      document.getElementById("edit-product-modal").classList.add("hidden");
+    }
+
+    function saveProductEdit(event) {
+      event.preventDefault();
+      const id = Number(document.getElementById("edit-prod-id").value);
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (!product) return;
+      product.name = document.getElementById("edit-prod-name").value.trim();
+      product.price = Number(document.getElementById("edit-prod-price").value);
+      product.desc = document.getElementById("edit-prod-desc").value.trim();
+      closeEditProductModal();
+      renderAdminPanel();
+      renderCatalog();
+      showToast("Produit et description mis à jour !");
+    }
+
+    function toggleAdminProductStatus(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      product.status = product.status === "in_stock" ? "coming_soon" : "in_stock";
+      renderAdminPanel();
+      renderCatalog();
+    }
+
+    function deleteAdminProduct(productId) {
+      PRODUCTS = PRODUCTS.filter((p) => p.id !== productId);
+      renderAdminPanel();
+      renderCatalog();
+      showToast("Produit supprimé.");
+    }
+
+    function toggleOrderDelivered(orderIndex) {
+      const order = ADMIN_ORDERS[orderIndex];
+      if (!order) return;
+      order.status = order.status === "Livrée" ? "Nouvelle" : "Livrée";
+      renderAdminPanel();
+      showToast(`Commande ${order.ref} : ${order.status}`);
+    }
+
+    function deleteAdminOrder(orderIndex) {
+      const removed = ADMIN_ORDERS.splice(orderIndex, 1);
+      renderAdminPanel();
+      if (removed.length) {
+        showToast(`Commande ${removed[0].ref} supprimée.`);
+      }
+    }
+
+    function deletePreorder(index) {
+      ADMIN_PREORDERS.splice(index, 1);
+      renderAdminPanel();
+      showToast("Précommande supprimée.");
+    }
+
+    // =========================================================
+    // 11. INITIALISATION AU CHARGEMENT
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      applyStoreContact();
+      setCategoryFilter("all");
+      setLanguage("fr");
+      updateCartBadge();
+    });
+  </script>
+</body>
+</html>
